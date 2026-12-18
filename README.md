@@ -69,7 +69,7 @@ On Linux the gap is wider than on the Mac, and most of goosedex's extra time is 
 
 ### Manual Installation
 
-Download the appropriate binary for your architecture from the [releases page](https://github.com/Decryptu/goosedex/releases) and add it to your PATH.
+Download the binary for your system from the [releases page](https://github.com/Decryptu/goosedex/releases) and add it to your PATH. There are builds for macOS and Linux, each on Apple Silicon or ARM64 (`aarch64`) and Intel or AMD (`x86_64`). The Linux ones are static, so they run on any distribution.
 
 ## Building
 
@@ -184,7 +184,7 @@ Names and slugs are resolved with a binary search over a table sorted at build t
 
 - Goose v2026.3 or later, and a C compiler
 - Terminal with ANSI color support
-- On Linux, glibc 2.36 or later to build (for `arc4random`); `make` links it statically, so the binary runs without it
+- To build on Linux, glibc 2.36 or later (for `arc4random`). `make` and the release binaries link it statically, so running needs nothing
 
 ## License
 
