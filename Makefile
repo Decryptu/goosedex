@@ -29,8 +29,15 @@ $(SPRITES): $(OUT)/generate_sprites $(ASSETS)
 $(OUT)/goosedex.c: $(SOURCES) $(SPRITES) | $(OUT)
 	$(GOOSE) --standalone -o $@ $<
 
+# On Linux a static binary skips the dynamic loader and glibc's relocations, which took a
+# third of a run (0.72 ms against 0.48 ms on x86-64) and half its memory, for 0.86 MB more
+# binary (2.04 MB). Pass LDFLAGS= for a dynamic one. macOS has no static libc.
+ifeq ($(shell uname -s),Linux)
+LDFLAGS ?= -static
+endif
+
 $(OUT)/goosedex: $(OUT)/goosedex.c
-	$(CC) $(CFLAGS) $< -o $@ -lm -pthread
+	$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@ -lm -pthread
 	strip $@
 
 $(OUT)/tests: src/tests.goose $(SOURCES) $(SPRITES) | $(OUT)

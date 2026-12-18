@@ -167,7 +167,7 @@ Names and slugs are resolved with a binary search over a table sorted at build t
 
 - Goose v2026.3 or later, and a C compiler
 - Terminal with ANSI color support
-- On Linux, glibc 2.36 or later (for `arc4random`)
+- On Linux, glibc 2.36 or later to build (for `arc4random`); `make` links it statically, so the binary runs without it
 
 ## License
 
