@@ -7,7 +7,7 @@
 
 A fast, lightweight Pokemon sprite viewer for your terminal written in [Goose](https://github.com/aardappel/goose).
 
-A port of [zigdex](https://github.com/Decryptu/zigdex) to compare the two languages on the same program: same assets, same sprite format, byte-for-byte the same output.
+A port of [zigdex](https://github.com/Decryptu/zigdex) to compare the two languages on the same program: same assets, same sprite format, byte-for-byte the same output. [rattledex](https://github.com/Decryptu/rattledex) does the same in Rattle.
 
 <img src="assets/screenshot.webp" alt="goosedex rayquaza" width="600">
 
@@ -47,6 +47,23 @@ What the numbers say:
 - **Size and memory:** goosedex is slightly smaller on both counts, helped by its compressor beating Zig's standard library deflate at `.best`.
 - **Code:** Zig's standard library brings a deflate compressor and decompressor; Goose's does not, so goosedex carries its own (`src/inflate.goose`, `tools/deflate.goose`), which accounts for most of the extra lines. Goose does bring a JSON reader, string helpers and a dictionary that kept the generator short.
 - **Build:** the Goose compiler turns the whole program into one C file in well under a second, and the C compiler does the rest.
+
+### And Rattle, on Linux
+
+[rattledex](https://github.com/Decryptu/rattledex) ports the same program to Rattle, Anthropic's verified language, which only targets x86-64 Linux. The three were measured together there:
+
+| | goosedex | zigdex | rattledex |
+|:---|---:|---:|---:|
+| `random` | 0.46 ms | **0.19 ms** | 0.21 ms |
+| `pikachu` | 0.46 ms | **0.17 ms** | 0.20 ms |
+| `charizard-mega-x --shiny` | 0.48 ms | **0.19 ms** | 0.22 ms |
+| `1 25 150` | 0.48 ms | **0.20 ms** | 0.24 ms |
+| Peak memory | 1.05 MiB | **0.38 MiB** | **0.38 MiB** |
+| Binary size | 2.04 MB | **1.20 MB** | 1.22 MB |
+
+<sub>Hetzner CCX43 (AMD EPYC Milan), Ubuntu 26.04, Linux 7.0, mean of 5,000 runs with `hyperfine -N`. zigdex with Zig 0.17.1 `ReleaseFast`, goosedex with its Makefile (GCC 15.2, `-O2 -static`), rattledex with Rattle's O3 whole-program build. An empty static program takes about 0.16 ms to start and exit on this machine.</sub>
+
+On Linux the gap is wider than on the Mac, and most of goosedex's extra time is in the kernel: at startup the Goose runtime reserves four 2 GiB arenas and reads `/proc/self/maps` to find its stack. Linking statically, now the Makefile's default on Linux, already took it down from 0.72 ms.
 
 ## Installation
 
