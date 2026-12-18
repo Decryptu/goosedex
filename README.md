@@ -15,11 +15,11 @@ A port of [zigdex](https://github.com/Decryptu/zigdex) to compare the two langua
 
 ## Features
 
-- 🎲 Random Pokemon with 1/128 shiny chance
-- ✨ Shiny variant support
-- 🚀 Sprites embedded in binary (works offline)
-- 📦 Single self-contained executable
-- ⚡ Optimized for shell startup scripts
+- Random Pokemon with 1/128 shiny chance
+- Shiny variant support
+- Sprites embedded in binary (works offline)
+- Single self-contained executable
+- Optimized for shell startup scripts
 
 ## Goose vs Zig
 
