@@ -7,7 +7,7 @@
 
 A fast, lightweight Pokemon sprite viewer for your terminal written in [Goose](https://github.com/aardappel/goose).
 
-A port of [zigdex](https://github.com/Decryptu/zigdex) to compare the two languages on the same program: same assets, same sprite format, byte-for-byte the same output. [rattledex](https://github.com/Decryptu/rattledex) does the same in Rattle.
+A port of [zigdex](https://github.com/Decryptu/zigdex) to compare the two languages on the same program: same assets, same sprite format, byte-for-byte the same output. [rattledex](https://github.com/Decryptu/rattledex) does the same in Rattle, and [blooddex](https://github.com/Decryptu/blooddex) in Blood.
 
 <img src="assets/screenshot.webp" alt="goosedex rayquaza" width="600">
 
@@ -21,25 +21,25 @@ A port of [zigdex](https://github.com/Decryptu/zigdex) to compare the two langua
 - Single self-contained executable
 - Optimized for shell startup scripts
 
-## Goose vs Zig
+## Goose vs Zig vs Blood
 
-Both programs embed the same 1025 Pokemon and 447 alternate forms, and print identical bytes for every one of them, regular and shiny. Measured on macOS 27, Apple Silicon, with `./bench.sh` (hyperfine `-N`, 3000 runs of `random`):
+All three embed the same 1025 Pokemon and 447 alternate forms, and print identical bytes for every one of them, regular and shiny. Measured on macOS 27, Apple Silicon, with `./bench.sh` (hyperfine `-N`, 3000 runs of `random`):
 
-| | goosedex | zigdex | pokeget | krabby |
-|:---|---:|---:|---:|---:|
-| Mean time | 1.21 ms | 1.15 ms | 1.81 ms | 4.15 ms |
-| Peak memory | 1.73 MiB | 1.75 MiB | 3.59 MiB | 6.61 MiB |
-| Binary size | 1.21 MB | 1.23 MB | 4.24 MB | 24.50 MB |
+| | goosedex | zigdex | blooddex | pokeget | krabby |
+|:---|---:|---:|---:|---:|---:|
+| Mean time | 1.23 ms | **1.17 ms** | 1.29 ms | 1.76 ms | 4.26 ms |
+| Peak memory | **1.56 MiB** | **1.56 MiB** | 1.61 MiB | 3.42 MiB | 6.47 MiB |
+| Binary size | **1.21 MB** | 1.23 MB | 1.22 MB | 4.24 MB | 24.50 MB |
 
-<sub>An empty compiled C program takes about 1.05 ms on the same Mac. pokeget 1.6.7, krabby 0.3.0, zigdex built with Zig 0.17 `-Doptimize=fast`.</sub>
+<sub>An empty compiled C program takes about 1.05 ms on the same Mac. pokeget 1.6.7, krabby 0.3.0, zigdex built with Zig 0.17.1 `-Doptimize=fast`, blooddex with Blood 0.0.19 `--opt s --lto full`.</sub>
 
-| | goosedex | zigdex |
-|:---|---:|---:|
-| Embedded sprite data | 1,070,223 bytes | 1,076,521 bytes |
-| Clean build (warm global caches) | 2.5 s | 7.3 s |
-| Lines of code, program | 457 | 330 |
-| Lines of code, build-time tools and build script | 819 | 435 |
-| Lines of code, tests | 94 | 39 |
+| | goosedex | zigdex | blooddex |
+|:---|---:|---:|---:|
+| Embedded sprite data | 1,070,223 bytes | 1,076,521 bytes | **1,062,158 bytes** |
+| Clean build (warm global caches) | **2.5 s** | 7.3 s | 4.1 s |
+| Lines of code, program | 457 | **330** | 603 |
+| Lines of code, build-time tools and build script | 819 | **435** | 742 |
+| Lines of code, tests | 94 | **39** | 144 |
 
 What the numbers say:
 
