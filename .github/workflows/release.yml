@@ -23,7 +23,7 @@ jobs:
   macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Goose
         env:
@@ -50,12 +50,12 @@ jobs:
             (cd "dist/$arch" && zip -q "$GITHUB_WORKSPACE/assets-out/$name.zip" goosedex)
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: source
           path: out/goosedex.c
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos
           path: assets-out/
@@ -71,7 +71,7 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: source
 
@@ -92,7 +92,7 @@ jobs:
           tar -czf "assets-out/$name.tar.gz" -C dist goosedex
           (cd dist && zip -q "../assets-out/$name.zip" goosedex)
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}
           path: assets-out/
@@ -101,9 +101,9 @@ jobs:
     needs: [macos, linux]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: assets-out
           merge-multiple: true

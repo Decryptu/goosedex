@@ -21,8 +21,7 @@ fn find_pokemon(query: const u8[:]) -> const Pokemon? {
 
     if query.len > 64 { return null; }
     var lower: u8[..64] = [];
-    lower.append(query);
-    to_lower(lower);
+    fold(lower, query);
     var lo = 0;
     var hi = KEY_COUNT;
     while lo < hi {
@@ -31,6 +30,26 @@ fn find_pokemon(query: const u8[:]) -> const Pokemon? {
     }
     if lo == KEY_COUNT || text(key(lo).key) != lower { return null; }
     return pokemon(key(lo).index);
+}
+
+// Spells a name the way the table does: lowercase, accented Latin letters
+// included, with a straight apostrophe for the curly one that phones and word
+// processors type.
+fn fold(out: u8[..64]&, query: const u8[:]) {
+    var i = 0;
+    while i < query.len {
+        let c = query[i];
+        if starts_with(query[i..], "’") {
+            out.push('\'');
+            i += "’".len;
+        } else {
+            // After 0xc3, UTF-8 has À to Þ at 0x80 to 0x9e, 0x20 before their lowercase; 0x97 is ×.
+            let accented = i > 0 && query[i - 1] == 0xc3 && c >= 0x80 && c <= 0x9e && c != 0x97;
+            let upper = c >= 'A' && c <= 'Z';
+            out.push(if upper || accented { c + 0x20 } else { c });
+            i++;
+        }
+    }
 }
 
 fn random_pokemon(seed: u64) -> const Pokemon&, bool {

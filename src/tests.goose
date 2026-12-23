@@ -28,6 +28,9 @@ fn test_cli() {
     check(a.shiny && a.random && a.hide_name && !a.help, "flags");
     check(cli::is_name("pikachu"), "pikachu is a name");
     check(!cli::is_name("-s"), "-s is a flag");
+    check(!a.unknown, "no unknown option");
+    let typo = cli::parse(["pikachu", "--shinny"]);
+    check(typo.unknown && typo.name_count == 1 && !typo.shiny, "--shinny is an unknown option");
     check(starts_with(cli::USAGE, "goosedex - ") && ends_with(cli::USAGE, "goosedex 1 25 150\n"), "usage");
 }
 
@@ -39,6 +42,9 @@ fn test_lookup() {
     check(slug_of("charizard-mega-x") == "charizard-mega-x", "slug lookup");
     check(slug_of("Charizard (Mega X)") == "charizard-mega-x", "form name lookup");
     check(slug_of("Mr. Mime") == "mr-mime", "name lookup");
+    check(slug_of("Flabébé") == "flabebe" && slug_of("FLABÉBÉ") == "flabebe", "accents in either case");
+    check(slug_of("Farfetch'd") == "farfetchd" && slug_of("FARFETCH’D") == "farfetchd", "either apostrophe");
+    check(!sprites::find_pokemon("") && !sprites::find_pokemon("pikachu\xc3"), "odd input is not found");
     let last = sprites::find_pokemon("1025");
     check(last && last.idx == 1025, "1025");
     check(!sprites::find_pokemon("0"), "0 is not found");

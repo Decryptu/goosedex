@@ -8,7 +8,8 @@ OUT := out
 GEN := src/gen
 
 SPRITES := $(GEN)/embedded_sprites.goose
-ASSETS := assets/pokemon.json $(shell find assets/colorscripts -type f)
+# The directories are listed too: their times change when a sprite is added or removed.
+ASSETS := assets/pokemon.json $(shell find assets/colorscripts ! -name .DS_Store)
 SOURCES := src/main.goose src/args.goose src/sprites.goose src/inflate.goose
 
 all: $(OUT)/goosedex

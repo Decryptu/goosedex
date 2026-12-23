@@ -21,6 +21,11 @@ fn main() {
         parsed
     };
 
+    if !a.help && (a.unknown || (a.random && a.name_count > 0)) {
+        report_misuse(a.unknown);
+        exit(1);
+    }
+
     if a.help || (!a.random && a.name_count == 0) {
         write_stdout(cli::USAGE);
         return;
@@ -52,6 +57,21 @@ fn main() {
     };
     write_stdout(out);
     if status != 0 { exit(status); }
+}
+
+fn report_misuse(unknown: bool) {
+    if !unknown {
+        write_stderr("'random' can't be combined with a Pokemon name.\n");
+        return;
+    }
+    var text: u8[>..] = [];
+    read_args(text);
+    var reported = false;
+    each_arg(text) { option =>
+        guard !reported && cli::flag(option) == cli::Flag.Unknown;
+        write_stderr(str("Unknown option '", option, "'. Try 'goosedex --help'.\n"));
+        reported = true;
+    };
 }
 
 // The arguments after the program's name, NUL-separated: os.args() would take

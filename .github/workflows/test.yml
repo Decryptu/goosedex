@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GOOSE_VERSION: v2026.3
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Goose
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GOOSE_VERSION" -R aardappel/goose -p "goose-$GOOSE_VERSION-macos-arm64.tar.gz" -O "$RUNNER_TEMP/goose.tar.gz"
+          mkdir "$RUNNER_TEMP/goose" && tar -xzf "$RUNNER_TEMP/goose.tar.gz" -C "$RUNNER_TEMP/goose"
+          dirname "$(find "$RUNNER_TEMP/goose" -name goose -type f -perm +111 | head -1)" >> "$GITHUB_PATH"
+
+      - run: make test
+
+      - name: Build and run
+        run: |
+          make
+          out/goosedex pikachu charizard-mega-x --shiny
+          out/goosedex random
+          if out/goosedex missingno; then exit 1; fi
